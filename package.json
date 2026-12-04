@@ -1,0 +1,40 @@
+{
+  "name": "dsh-taomian-anchor",
+  "version": "1.0.0",
+  "private": true,
+  "author": "kira905",
+  "homepage": "https://github.com/kira905/dsh-taomian-anchor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kira905/dsh-taomian-anchor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kira905/dsh-taomian-anchor/issues"
+  },
+  "description": "DSH 台面层右下角三件（余额胶囊 / 心情挂件 / 下载胶囊）的共享锚点表：一份 right/bottom/z 常量，三件各读它、仍各自 position:fixed。纯常量包：不注册槽、不碰 DOM、不产界面；表不在时三件回落各自内置兜底值（= 施工前的写死 px）。",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  }
+}

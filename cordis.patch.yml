@@ -1,0 +1,8 @@
+# dsh-taomian-anchor bundle patch：只把自己挂成一条 Loader entry。
+#
+# 这条 insert 不是为了挂功能，而是为了让 dsh-client-modules 扫到本包声明的 dsh.client，
+# 从而在 window.__DSH_BOOT__.entries 里生成一行（消费者才 require 得到它）。
+# 机制依据：@deepseek-ai/dsh-client-modules/lib/index.js resolveMeta():783-803 · :602-615
+- insert:
+    - id: dsh-taomian-anchor
+      name: dsh-taomian-anchor
